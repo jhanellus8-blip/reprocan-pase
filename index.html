@@ -6,15 +6,16 @@
   <title>Guía Informativa REPROCANN | Jhon Cultivo</title>
   <style>
     :root {
-      --primary: #0072bb;
+      --primary: #0072bb;       /* Azul institucional salud pública */
       --primary-dark: #00558f;
-      --accent: #0097a7;
-      --success: #16803d;
+      --accent: #0097a7;        /* Celeste / Verde agua amigable */
+      --success: #16803d;       /* Verde WhatsApp / CTA */
       --success-hover: #116630;
       --bg: #f4f7fa;
       --card-bg: #ffffff;
       --text: #1e293b;
       --text-muted: #475569;
+      --border: #cbd5e1;
       --soft-blue: #e6f2fa;
       --soft-green: #e8f5ee;
       --soft-amber: #fff8e6;
@@ -105,7 +106,9 @@
       color: var(--text);
     }
 
-    .card li { margin-bottom: 8px; }
+    .card li {
+      margin-bottom: 8px;
+    }
 
     .steps {
       list-style: none;
@@ -203,7 +206,9 @@
       font-weight: 700;
     }
 
-    details[open] summary::after { content: "−"; }
+    details[open] summary::after {
+      content: "−";
+    }
 
     details p {
       margin-top: 8px;
@@ -287,6 +292,7 @@
 
   <main>
 
+    <!-- 1. Qué es -->
     <section class="card">
       <h2>1. ¿Qué es el REPROCANN?</h2>
       <p>
@@ -297,6 +303,7 @@
       </p>
     </section>
 
+    <!-- 2. Qué necesitás -->
     <section class="card">
       <h2>2. ¿Qué necesitás para inscribirte?</h2>
       <ul>
@@ -310,6 +317,7 @@
       </div>
     </section>
 
+    <!-- 3. Paso a paso -->
     <section class="card">
       <h2>3. ¿Cómo es el paso a paso del trámite?</h2>
       <ol class="steps">
@@ -320,6 +328,7 @@
       </ol>
     </section>
 
+    <!-- 4. Reglas básicas -->
     <section class="card">
       <h2>4. Reglas básicas y categorías</h2>
       <p>Las modalidades y límites exactos dependen de la resolución vigente del Ministerio de Salud al momento de tu aprobación. A modo de orientación general:</p>
@@ -338,6 +347,7 @@
       </div>
     </section>
 
+    <!-- 5. Preguntas frecuentes -->
     <section class="card">
       <h2>5. Preguntas Frecuentes</h2>
 
@@ -362,6 +372,7 @@
       </details>
     </section>
 
+    <!-- 6. CTA final al Doc -->
     <section class="card cta-card">
       <div class="benefit-banner">
         <strong>Beneficio de la Red:</strong> guardá tu código <strong>RED10</strong>. Una vez completado el trámite, obtenés un <strong>8% de descuento</strong> en tu primera compra que supere las reglas vigentes de la tienda.
@@ -384,7 +395,8 @@
   <script>
     (function () {
       const WA_NUMBER_GUILLE = "5491140700251";
-      const TRACK_ENDPOINT = "/api/pase/event";
+      // Si tu backend en Render corre en otro dominio, reemplazá esta URL:
+      const TRACK_ENDPOINT = "https://jhon-grow-bot.onrender.com/api/pase/event";
 
       const params = new URLSearchParams(window.location.search);
       const ref = params.get("ref") || "john_cultivo";
@@ -434,13 +446,16 @@
         }
       }
 
+      // 1) Registrar escaneo / apertura de la guía
       sendStage("escaneo_o_clic");
 
+      // 2) Link precargado hacia Guille
       const msg = `Hola Guille, leí la guía de REPROCANN en Jhon Cultivo y vengo con el código ${code} (ID ${leadId}). Quisiera consultar para coordinar un turno.`;
       const waUrl = `https://wa.me/${WA_NUMBER_GUILLE}?text=${encodeURIComponent(msg)}`;
       const cta = document.getElementById("cta-wa");
       cta.href = waUrl;
 
+      // 3) Registrar clic en el botón del Doc
       cta.addEventListener("click", function () {
         sendStage("inicio_chat_guille");
       });
